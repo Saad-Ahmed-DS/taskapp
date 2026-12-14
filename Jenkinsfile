@@ -1,6 +1,11 @@
 pipeline {
     agent any
-    triggers { githubPush() }
+    pipeline {
+    agent any
+    options { disableConcurrentBuilds() }
+    environment {
+        TEST_REPO = 'https://github.com/Saad-Ahmed-DS/taskapp-test.git'
+    }
     options { disableConcurrentBuilds() }
     environment {
         TEST_REPO = 'https://github.com/Saad-Ahmed-DS/taskapp-test.git'
