@@ -78,7 +78,7 @@ Failed: ${r.failCount}
 Skipped: ${r.skipCount}
 Build URL: ${env.BUILD_URL}""",
                     attachmentsPattern: 'results/report.xml',
-                    attachLog: true
+                    attachLog: false
                 )
             }
         }
