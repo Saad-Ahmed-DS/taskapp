@@ -1,13 +1,46 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<form method="post">
-  <input name="username" placeholder="Username">
-  <input name="password" type="password" placeholder="Password">
-  <button id="submit">{{ heading }}</button>
+
+<form method="POST">
+    <label for="username">Username</label>
+    <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        autocomplete="username"
+    >
+
+    <label for="password">Password</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        autocomplete="current-password"
+    >
+
+    <button type="submit" id="submit">
+        {{ heading }}
+    </button>
 </form>
+
 {% if heading == "Login" %}
-  <a id="to-register" href="{{ url_for('register') }}">Create an account</a>
+    <p>
+        Don't have an account?
+        <a href="{{ url_for('register') }}" id="to-register">
+            Register
+        </a>
+    </p>
 {% else %}
-  <a id="to-login" href="{{ url_for('login') }}">Back to login</a>
+    <p>
+        Already registered?
+        <a href="{{ url_for('login') }}">
+            Back to login
+        </a>
+    </p>
 {% endif %}
+
 {% endblock %}

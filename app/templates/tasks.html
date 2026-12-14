@@ -1,20 +1,64 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<p>Signed in as <b id="who">{{ session.username }}</b> | <a id="logout" href="{{ url_for('logout') }}">Logout</a></p>
-<form method="post" action="{{ url_for('add') }}">
-  <input name="title" placeholder="New task"><button id="add">Add</button>
+
+<div class="navigation">
+    <span id="who">Logged in as {{ session.username }}</span>
+    <a href="{{ url_for('logout') }}" id="logout">Logout</a>
+</div>
+
+<form method="POST" action="{{ url_for('add') }}">
+    <label for="title">New task</label>
+    <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Enter a task"
+    >
+    <button type="submit" id="add">Add Task</button>
 </form>
-<form method="get">
-  <input name="q" placeholder="Search" value="{{ search }}"><button id="search">Search</button>
+
+<form method="GET" action="{{ url_for('index') }}" class="search-form">
+    <input
+        type="text"
+        name="q"
+        placeholder="Search tasks"
+        value="{{ search }}"
+    >
+    <button type="submit" id="search">Search</button>
 </form>
-<ul>
-{% for task in tasks %}
-  <li class="task {{ 'done' if task.done }}">
-    <span class="title">{{ task.title }}</span>
-    <form method="post" action="{{ url_for('toggle', task_id=task.id) }}"><button class="toggle">{{ 'Undo' if task.done else 'Done' }}</button></form>
-    <form method="post" action="{{ url_for('delete', task_id=task.id) }}"><button class="delete">Delete</button></form>
-  </li>
-{% endfor %}
-</ul>
-{% if not tasks %}<p id="empty">No tasks found.</p>{% endif %}
+
+<h2>Your Tasks</h2>
+
+<div id="tasks">
+    {% for task in tasks %}
+        <div class="task {% if task.done %}done{% endif %}">
+            <span class="title">{{ task.title }}</span>
+
+            <div>
+                <form
+                    method="POST"
+                    action="{{ url_for('toggle', task_id=task.id) }}"
+                >
+                    <button type="submit" class="toggle">
+                        {% if task.done %}Undo{% else %}Done{% endif %}
+                    </button>
+                </form>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('delete', task_id=task.id) }}"
+                >
+                    <button type="submit" class="delete">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <p id="no-tasks">No tasks found.</p>
+    {% endfor %}
+</div>
+
 {% endblock %}
