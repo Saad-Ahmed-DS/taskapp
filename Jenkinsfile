@@ -3,7 +3,7 @@ pipeline {
     triggers { githubPush() }
     options { disableConcurrentBuilds() }
     environment {
-        TEST_REPO = 'https://github.com/Saad-Ahmed-DS/taskapp-tests.git'
+        TEST_REPO = 'https://github.com/Saad-Ahmed-DS/taskapp-test.git'
     }
     stages {
         stage('Checkout') {
